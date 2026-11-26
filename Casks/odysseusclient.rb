@@ -7,14 +7,15 @@ cask "odysseusclient" do
   desc "Native macOS client for a self-hosted Odysseus AI workspace"
   homepage "https://github.com/rbc33/OdysseusClient"
 
-  depends_on macos: ">= :sonoma"
+  depends_on macos: :sonoma
 
   app "Odysseus.app"
 
   # Firma ad-hoc (sin notarizar): quitar la cuarentena para que Gatekeeper la abra
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Odysseus.app"]
+  postflight_steps do
+    run "/usr/bin/xattr",
+        args:         ["-dr", "com.apple.quarantine", "{{appdir}}/Odysseus.app"],
+        must_succeed: false
   end
 
   zap trash: [
