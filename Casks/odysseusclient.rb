@@ -1,6 +1,6 @@
 cask "odysseusclient" do
-  version "1.1.1"
-  sha256 "422d5fb098f3f257353a92ecb962f32b8519b0f4b0165bca266b3f40d66ab6fb"
+  version "1.1.2"
+  sha256 "ff2ca55a5cb0ed8112c4633b751fa3e587147bc15026ddc2b488e486e8cd27d4"
 
   url "https://github.com/rbc33/OdysseusClient/releases/download/v#{version}/Odysseus.dmg"
   name "Odysseus"
